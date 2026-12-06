@@ -7,7 +7,7 @@ description: What to do when the voice page doesn't open, nobody hears you or th
 
 - Type `/vc` in the game chat. If you were already in, type it twice: once to leave, once to join again.
 - If your browser shows **No Voice Chat Session**, the page was opened without the link from the game. Use `/vc` again so the game opens it with your session.
-- If nothing happens when you click **Join Voice Chat**, your browser is blocking the microphone or no microphone is plugged in. Plug one in, or allow the microphone for audio.beamvoice.net in your browser's site settings, then click again.
+- If **Join Voice Chat** does nothing or shows *Microphone access denied* or *Could not access microphone*, your browser is blocking the microphone or no microphone is plugged in. Plug one in, or allow the microphone for audio.beamvoice.net in your browser's site settings, then click again.
 
 ## Nobody hears me
 

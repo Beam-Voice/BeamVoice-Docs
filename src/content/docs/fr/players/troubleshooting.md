@@ -7,7 +7,7 @@ description: Que faire quand la page vocale ne s'ouvre pas, que personne ne vous
 
 - Tapez `/vc` dans le chat du jeu. Si vous étiez déjà connecté, tapez-le deux fois : une fois pour quitter, une fois pour rejoindre à nouveau.
 - Si votre navigateur affiche **No Voice Chat Session**, la page a été ouverte sans le lien venant du jeu. Tapez à nouveau `/vc` pour que le jeu l'ouvre avec votre session.
-- Si rien ne se passe quand vous cliquez sur **Join Voice Chat**, votre navigateur bloque le micro ou aucun micro n'est branché. Branchez-en un, ou autorisez le micro pour audio.beamvoice.net dans les paramètres du site de votre navigateur, puis cliquez à nouveau.
+- Si **Join Voice Chat** ne fait rien ou affiche *Microphone access denied* ou *Could not access microphone*, votre navigateur bloque le micro ou aucun micro n'est branché. Branchez-en un, ou autorisez le micro pour audio.beamvoice.net dans les paramètres du site de votre navigateur, puis cliquez à nouveau.
 
 ## Personne ne m'entend
 
