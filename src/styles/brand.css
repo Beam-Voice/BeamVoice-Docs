@@ -1,0 +1,103 @@
+:root {
+	--sl-font: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	--sl-font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	--sl-color-accent-low: #3d1a00;
+	--sl-color-accent: #ff6600;
+	--sl-color-accent-high: #ff8533;
+	--sl-color-white: #f5f5f4;
+	--sl-color-gray-1: #e7e5e2;
+	--sl-color-gray-2: #b5b3ae;
+	--sl-color-gray-3: #8a877f;
+	--sl-color-gray-4: #5c5a55;
+	--sl-color-gray-5: #2a2928;
+	--sl-color-gray-6: #141414;
+	--sl-color-black: #0a0a0a;
+
+	--sl-color-bg-accent: var(--sl-color-accent);
+	--sl-color-text-invert: #0a0a0a;
+	--sl-color-hairline: #1f1e1d;
+
+	--glow: hsla(24, 100%, 50%, 0.14);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #ffe3d1;
+	--sl-color-accent: #c24e00;
+	--sl-color-accent-high: #5c2500;
+	--sl-color-white: #141414;
+	--sl-color-gray-1: #262524;
+	--sl-color-gray-2: #46443f;
+	--sl-color-gray-3: #6f6c66;
+	--sl-color-gray-4: #a3a09a;
+	--sl-color-gray-5: #d6d3d1;
+	--sl-color-gray-6: #f1f0ee;
+	--sl-color-gray-7: #f8f8f7;
+	--sl-color-black: #ffffff;
+
+	--sl-color-bg-accent: #ff6600;
+	--sl-color-text-invert: #0a0a0a;
+
+	--glow: hsla(24, 100%, 55%, 0.16);
+}
+
+.site-title img {
+	height: 2.1rem;
+}
+
+.sl-link-button.primary,
+.sidebar-content a[aria-current='page'] {
+	background-color: var(--sl-color-bg-accent);
+	border-color: var(--sl-color-bg-accent);
+	color: var(--sl-color-text-invert);
+}
+
+.starlight-aside--note {
+	--sl-color-asides-text-accent: var(--sl-color-white);
+	--sl-color-asides-border: var(--sl-color-gray-3);
+	background-color: var(--sl-color-gray-6);
+}
+
+.starlight-aside--tip {
+	--sl-color-asides-text-accent: var(--sl-color-green-high);
+	--sl-color-asides-border: var(--sl-color-green);
+	background-color: var(--sl-color-green-low);
+}
+
+.hero-html img {
+	width: 100%;
+	height: auto;
+	filter: drop-shadow(0 0 3rem var(--glow));
+}
+
+[data-has-hero] .page {
+	background:
+		linear-gradient(215deg, var(--glow), transparent 40%),
+		radial-gradient(var(--glow), transparent 40%) no-repeat -60vw -40vh / 105vw 200vh,
+		radial-gradient(var(--glow), transparent 65%) no-repeat 50% calc(100% + 20rem) / 60rem 30rem;
+}
+
+[data-has-hero] header {
+	border-bottom: 1px solid transparent;
+	background-color: color-mix(in srgb, var(--sl-color-bg-nav) 70%, transparent);
+	backdrop-filter: blur(16px);
+}
+
+[data-has-hero] .sl-markdown-content h2 {
+	margin-top: 4rem;
+}
+
+@media (max-width: 50rem) {
+	.hero-html {
+		justify-content: center;
+	}
+
+	.hero-html img {
+		max-height: 11rem;
+		width: auto;
+	}
+}
+
+[data-has-hero] .sl-anchor-link {
+	display: none;
+}

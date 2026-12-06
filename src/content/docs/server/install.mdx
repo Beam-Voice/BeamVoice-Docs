@@ -1,0 +1,88 @@
+---
+title: Install the plugin
+description: Install BeamVoice on a BeamMP server, add your key and check that the voice chat is up.
+---
+
+import { Steps, Tabs, TabItem, FileTree } from '@astrojs/starlight/components';
+
+BeamVoice is a BeamMP server plugin with a small client mod that BeamMP sends to your players. You need a [server key](/server/key/) before you start.
+
+:::note[Supported systems]
+Windows 10 and later, Debian 12 and 13, Ubuntu 22.04 and 24.04 (x86_64). On Linux the installer needs `curl` and `unzip` or `python3`.
+:::
+
+## Install
+
+<Tabs syncKey="install">
+<TabItem label="Automatic">
+
+<Steps>
+
+1. In your server console, type `lua` and press <kbd>Enter</kbd>.
+
+2. Paste this line and press <kbd>Enter</kbd>:
+
+   ```lua
+   load(io.popen('curl -fsSL https://raw.githubusercontent.com/Beam-Voice/BeamVoice-Server/main/installer/install.lua'):read('a'))()
+   ```
+
+3. Wait for the green **DONE!** message.
+
+4. Type `:exit` and press <kbd>Enter</kbd>. Don't forget the `:`.
+
+5. Restart your server.
+
+</Steps>
+
+The installer picks the build for your system, checks the download and puts the client mod in place. Run the same line later to update BeamVoice: your key and settings are kept. To reinstall the same version, type `BeamVoiceInstall = { force = true }` first, then the line again.
+
+</TabItem>
+<TabItem label="Manual">
+
+<Steps>
+
+1. Download the zip for your system from the [server releases](https://github.com/Beam-Voice/BeamVoice-Server/releases) and extract it into `Resources/Server/BeamVoice/`:
+
+   <FileTree>
+   - Resources/
+     - Server/
+       - BeamVoice/
+         - lib/
+         - lua/
+         - defaultConfig.toml
+         - main.lua
+     - Client/
+       - BeamVoice.zip
+   </FileTree>
+
+2. Put the client mod `BeamVoice.zip` from the [client releases](https://github.com/Beam-Voice/BeamVoice-Client/releases) in `Resources/Client/`. Use the same version as the server plugin.
+
+3. Start the server once to create the config file.
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+## Add your key
+
+Open `configs/BeamVoice.toml` in your server folder, put your key after `key =` and save:
+
+```toml title="configs/BeamVoice.toml" {2}
+# This is the BeamVoice config file.
+key = "paste-your-key-here"
+```
+
+BeamVoice reads the file again when you save it, so there is no need to restart. The console logs the reconnection.
+
+:::tip
+The other settings, such as the voice distance, are in the same file. See [Configuration](/server/configuration/).
+:::
+
+## Check that it works
+
+1. Type `voice status` in the server console. It tells you if the voice chat is enabled.
+2. Join your server in BeamMP. You should get the **This server uses BeamVoice!** window.
+3. Type `/vc` in the game chat to join from the game.
+
+If the console shows *Server authentication failed, the voice chat is disabled.*, or something else does not work, run `voice doctor` in the server console. It checks the config, the key, the connection to the voice service and the client mod, and tells you what to fix. Once it is fixed, save the file again or run `voice reauth`. See [`voice doctor`](/server/commands/#voice-doctor).

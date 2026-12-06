@@ -1,0 +1,70 @@
+---
+title: Documentation BeamVoice
+head:
+  - tag: title
+    content: BeamVoice Docs
+description: Chat vocal de proximité pour BeamMP. Guides pour les joueurs, les propriétaires de serveur et les développeurs de plugins.
+template: splash
+hero:
+  tagline: Chat vocal de proximité pour BeamMP. Les joueurs s'entendent là où sont leurs voitures, et les chats de groupe fonctionnent comme une radio pour votre crew.
+  image:
+    html: '<img class="light:sl-hidden" src="/beamvoice-dark.png" width="551" height="800" alt="Logo BeamVoice" fetchpriority="high"><img class="dark:sl-hidden" src="/beamvoice-light.png" width="557" height="800" alt="Logo BeamVoice">'
+  actions:
+    - text: Configurer votre serveur
+      link: /fr/server/key/
+      icon: right-arrow
+    - text: Rejoindre un chat vocal
+      link: /fr/players/join/
+      variant: minimal
+---
+
+import { CardGrid } from '@astrojs/starlight/components';
+import Feature from '../../../components/Feature.astro';
+import Mic from '@lucide/astro/icons/mic';
+import RadioTower from '@lucide/astro/icons/radio-tower';
+import AppWindow from '@lucide/astro/icons/app-window';
+import Terminal from '@lucide/astro/icons/terminal';
+import Braces from '@lucide/astro/icons/braces';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import Gamepad from '@lucide/astro/icons/gamepad-2';
+import Server from '@lucide/astro/icons/server';
+import CodeXml from '@lucide/astro/icons/code-xml';
+import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
+
+<CardGrid stagger>
+	<Feature title="Voix de proximité" icon={Mic}>
+		Entendez les joueurs autour de vous. Leur voix baisse quand ils s'éloignent et, avec le son stéréo, vient de l'endroit où se trouve leur voiture.
+	</Feature>
+	<Feature title="Chats de groupe" icon={RadioTower}>
+		Parlez à votre crew partout sur la carte, comme avec une radio. Le serveur peut fermer le canal et ajouter des sons radio.
+	</Feature>
+	<Feature title="Rien à installer" icon={AppWindow}>
+		BeamMP envoie le petit mod BeamVoice avec les autres mods du serveur, et le chat vocal s'ouvre dans un onglet du navigateur.
+	</Feature>
+	<Feature title="Prêt en une minute" icon={Terminal}>
+		Collez une ligne dans la console du serveur et ajoutez votre clé. Le plugin recharge ses réglages dès que vous enregistrez le fichier.
+	</Feature>
+	<Feature title="API Lua" icon={Braces}>
+		Gérez les chats de groupe, rendez des joueurs muets et réagissez aux événements vocaux depuis vos propres plugins.
+	</Feature>
+	<Feature title="Privé par défaut" icon={ShieldCheck}>
+		Le micro ne s'active qu'une fois le joueur connecté au chat vocal, et les autres plugins ne reçoivent jamais d'audio.
+	</Feature>
+</CardGrid>
+
+## Par où commencer
+
+<CardGrid>
+	<Feature title="Joueurs" icon={Gamepad} href="/fr/players/join/">
+		Rejoignez le chat vocal, choisissez votre micro et assignez vos touches.
+	</Feature>
+	<Feature title="Propriétaires de serveur" icon={Server} href="/fr/server/key/">
+		Obtenez une clé, installez le plugin et réglez la distance de la voix.
+	</Feature>
+	<Feature title="Développeurs" icon={CodeXml} href="/fr/api/">
+		Chats de groupe, accès à la voix et événements vocaux depuis votre propre plugin Lua.
+	</Feature>
+	<Feature title="FAQ" icon={CircleQuestionMark} href="/fr/faq/">
+		Plans, régions, confidentialité et les questions que l'on nous pose le plus souvent.
+	</Feature>
+</CardGrid>

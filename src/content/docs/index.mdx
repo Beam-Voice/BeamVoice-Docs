@@ -1,0 +1,70 @@
+---
+title: BeamVoice docs
+head:
+  - tag: title
+    content: BeamVoice Docs
+description: Proximity voice chat for BeamMP. Guides for players, server owners and plugin developers.
+template: splash
+hero:
+  tagline: Proximity voice chat for BeamMP. Players hear each other where their cars are, and group chats work like a radio for your crew.
+  image:
+    html: '<img class="light:sl-hidden" src="/beamvoice-dark.png" width="551" height="800" alt="BeamVoice logo" fetchpriority="high"><img class="dark:sl-hidden" src="/beamvoice-light.png" width="557" height="800" alt="BeamVoice logo">'
+  actions:
+    - text: Set up your server
+      link: /server/key/
+      icon: right-arrow
+    - text: Join a voice chat
+      link: /players/join/
+      variant: minimal
+---
+
+import { CardGrid } from '@astrojs/starlight/components';
+import Feature from '../../components/Feature.astro';
+import Mic from '@lucide/astro/icons/mic';
+import RadioTower from '@lucide/astro/icons/radio-tower';
+import AppWindow from '@lucide/astro/icons/app-window';
+import Terminal from '@lucide/astro/icons/terminal';
+import Braces from '@lucide/astro/icons/braces';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import Gamepad from '@lucide/astro/icons/gamepad-2';
+import Server from '@lucide/astro/icons/server';
+import CodeXml from '@lucide/astro/icons/code-xml';
+import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
+
+<CardGrid stagger>
+	<Feature title="Proximity voice" icon={Mic}>
+		Hear the players around you. Their voice fades as they drive away and, with stereo on, comes from where their car is.
+	</Feature>
+	<Feature title="Group chats" icon={RadioTower}>
+		Talk to your crew anywhere on the map, like a radio. Servers can close the channel and add radio sounds.
+	</Feature>
+	<Feature title="Nothing to install" icon={AppWindow}>
+		BeamMP sends the small BeamVoice mod with the other server mods, and the voice chat opens in a browser tab.
+	</Feature>
+	<Feature title="Set up in a minute" icon={Terminal}>
+		Paste one line in the server console and add your key. The plugin reloads its settings when you save the file.
+	</Feature>
+	<Feature title="Lua API" icon={Braces}>
+		Manage group chats, mute players and react to voice events from your own server plugins.
+	</Feature>
+	<Feature title="Private by default" icon={ShieldCheck}>
+		The mic only turns on after a player joins, and other plugins never get any audio.
+	</Feature>
+</CardGrid>
+
+## Start here
+
+<CardGrid>
+	<Feature title="Players" icon={Gamepad} href="/players/join/">
+		Join the voice chat, pick your mic and bind your keys.
+	</Feature>
+	<Feature title="Server owners" icon={Server} href="/server/key/">
+		Get a key, install the plugin and tune the voice distance.
+	</Feature>
+	<Feature title="Developers" icon={CodeXml} href="/api/">
+		Group chats, voice access and voice events from your own Lua plugin.
+	</Feature>
+	<Feature title="FAQ" icon={CircleQuestionMark} href="/faq/">
+		Plans, regions, privacy and the questions we get the most.
+	</Feature>
+</CardGrid>
